@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário</title>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário</title>
+</head>
+<body>
+  <form id="form">
+    Nome: <input type="text" id="nome" required><br><br>
+    Email: <input type="email" id="email" required><br><br>
+    Telefone: <input type="text" id="telefone" placeholder="(99) 99999-9999" required><br><br>
+    CPF: <input type="text" id="cpf" placeholder="000.000.000-00" required><br><br>
+    Data de nascimento: <input type="date" id="nascimento" required><br><br>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("form");
+
+    const mask = (value, type) => {
+      value = value.replace(/\D/g, "");
+      if (type === "telefone") {
+        return value.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+      }
+      if (type === "cpf") {
+        return value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+      }
+      return value;
+    };
+
+    document.getElementById("telefone").addEventListener("input", e => {
+      e.target.value = mask(e.target.value, "telefone");
+    });
+
+    document.getElementById("cpf").addEventListener("input", e => {
+      e.target.value = mask(e.target.value, "cpf");
+    });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const email = document.getElementById("email").value;
+      const nascimento = new Date(document.getElementById("nascimento").value);
+      const hoje = new Date();
+      const idade = hoje.getFullYear() - nascimento.getFullYear();
+
+      if (nome.length < 3) return alert("Nome deve ter pelo menos 3 caracteres");
+      if (!email.includes("@")) return alert("Email inválido");
+      if (idade < 18) return alert("Usuário deve ter pelo menos 18 anos");
+
+      alert("Formulário enviado com sucesso!");
+    });
+  </script>
+
+
+</body>
+</html>
